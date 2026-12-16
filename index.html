@@ -400,6 +400,37 @@
     </div></div></div>
   </article>
 
+    <!-- ── 02 · ML TOOL WEAR ───────────────────────── -->
+  <article class="tile" id="ml-tool-wear">
+    <button class="tile-head" aria-expanded="false">
+      <img class="tile-thumb" src="images/ml-thumb.png" alt="Average envelope spectra of the milling sensor signals">
+      <div class="tile-title">
+        <span class="tag">Self-study project · Python, scikit-learn</span>
+        <h2>Tool Wear Prediction from Milling Sensor Data</h2>
+        <p>Features from AE, vibration and current signals; three models tested on tools they had never seen.</p>
+      </div>
+      <span class="tile-toggle">+</span>
+    </button>
+    <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
+      <p>A self-study project to learn a complete machine learning workflow on real process data. Using the public NASA milling dataset (142 runs from 15 tools after cleaning), I inspected and cleaned the signals, extracted time-domain and spectral features from the steady cutting phase, and predicted flank wear with linear regression, a random forest and a small neural network. Each model was tested on whole tools held out from training.</p>
+      <p>The honest result: on this controlled dataset, cutting time and conditions predicted wear better than the sensor features (mean absolute error 0.08 mm vs 0.14 mm), and the neural network did not help with so little data. A random split instead of a split by tool made the error look about a quarter smaller, which shows why grouped validation matters. The spectral features followed the process physics: the AE envelope shows clear peaks at the spindle frequency and at the tooth passing frequency of the six inserts. <a href="https://github.com/Huzaifa-Malik-Engg/milling-tool-wear-ml" target="_blank" rel="noopener">Code, figures and full write-up on GitHub</a>.</p>
+      <div class="pair full">
+        <figure>
+          <img src="images/ml-spectra.png" alt="Average power spectra of five sensor channels with spindle and tooth passing frequencies marked" loading="lazy">
+          <figcaption>FIG. 1: Envelope spectra, with spindle harmonics and tooth passing near 81 Hz</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ml-importance.png" alt="Feature importance of the sensor random forest, per feature and per channel" loading="lazy">
+          <figcaption>FIG. 2: Feature importance of the sensor random forest</figcaption>
+        </figure>
+      </div>
+      <figure class="full">
+        <img src="images/ml-pred.png" alt="Predicted versus measured flank wear for three random forest models" loading="lazy">
+        <figcaption>FIG. 3: Predicted vs measured wear, with each tool held out in turn</figcaption>
+      </figure>
+    </div></div></div>
+  </article>
+
   <!-- ── 02 · TEXTILE ROBOT ──────────────────────── -->
   <article class="tile" id="textile-robot">
     <button class="tile-head" aria-expanded="false">
