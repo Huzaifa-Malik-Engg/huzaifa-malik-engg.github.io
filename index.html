@@ -250,7 +250,33 @@
     border:1px solid var(--line);
     background:#fff;
   }
-
+  /* thesis tile: matched figure frames */
+  .hero-row{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:16px;
+  }
+  .hero-row .video-embed.portrait{max-width:none;width:260px;}
+  .hero-row .fill{display:flex;flex-direction:column;}
+  .hero-row .fill video,
+  .hero-row .fill img{
+    flex:1 1 auto;
+    height:0;
+    min-height:0;
+    object-fit:contain;
+  }
+  .pair.even img,
+  .pair.even video{
+    aspect-ratio:4/3;
+    height:auto;
+    object-fit:contain;
+  }
+  @media (max-width:760px){
+    .hero-row{grid-template-columns:1fr;}
+    .hero-row .video-embed.portrait{width:100%;}
+    .hero-row .fill video,
+    .hero-row .fill img{height:auto;flex:none;}
+  }
   .video-embed{
     position:relative;
     width:100%;
@@ -384,20 +410,20 @@
       <p>My master's thesis develops a non-invasive way to measure the contact length between chip and tool during metal cutting. A phased array probe sits on the back face of a standard, unmodified carbide insert and steers ultrasonic pulses toward the rake face. Where the chip touches the tool, part of the energy passes into the chip instead of reflecting back, so the returning signal carries information about the contact.</p>
       <p>I modelled the wave propagation in ABAQUS/Explicit and compared two strategies, the Total Focusing Method and focal law beam steering, before building any hardware. I then designed a spring-loaded 3D-printed fixture with interchangeable masks that set the contact length, and a machined aluminium version for loaded tests. I also wrote US-Explorer, a Python application that programs per-element delays on the phased array controller and handles acquisition and post-processing. <a href="https://github.com/Huzaifa-Malik-Engg/US-Explorer" target="_blank" rel="noopener">View the code on GitHub</a>.</p>
 
-      <div class="pair full">
+      <div class="hero-row full">
         <figure>
-          <div class="video-embed portrait" style="margin:0 auto;">
+          <div class="video-embed portrait">
             <iframe src="https://www.youtube.com/embed/ykyyxlxTJsw" title="Fixture assembly and live signal demonstration" allowfullscreen loading="lazy"></iframe>
           </div>
           <figcaption>FIG. 1 — Assembly of the fixture and live signal response</figcaption>
         </figure>
-        <figure>
+        <figure class="fill">
           <video src="images/pulse_animation.mp4" autoplay muted loop playsinline aria-label="Animated ultrasonic pulse path through the insert"></video>
           <figcaption>FIG. 2 — Measurement concept: pulse from the back face, partial reflection at the tool–chip interface</figcaption>
         </figure>
       </div>
 
-      <div class="pair full">
+      <div class="pair even full">
         <figure>
           <video src="images/tfm_animation.mp4" autoplay muted loop playsinline aria-label="Animated Total Focusing Method acquisition"></video>
           <figcaption>FIG. 3 — Total Focusing Method: each element fires alone, all elements record</figcaption>
@@ -408,7 +434,7 @@
         </figure>
       </div>
 
-      <div class="pair full">
+      <div class="pair even full">
         <figure>
           <img src="images/thesis-fea-model.png" alt="2D ABAQUS model of the insert cross-section with chip and mesh" loading="lazy">
           <figcaption>FIG. 5 — 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
@@ -419,7 +445,7 @@
         </figure>
       </div>
 
-      <div class="pair full">
+      <div class="pair even full">
         <figure>
           <img src="images/thesis-gui.png" alt="US-Explorer interface with element configuration and live B-scan" loading="lazy">
           <figcaption>FIG. 7 — US-Explorer: per-element delays and live B-scan</figcaption>
@@ -431,8 +457,7 @@
       </div>
     </div></div></div>
   </article>
-
-
+ 
     <!-- ── 02 · ML TOOL WEAR ───────────────────────── -->
   <article class="tile" id="ml-tool-wear">
     <button class="tile-head" aria-expanded="false">
