@@ -244,6 +244,12 @@
     border:1px solid var(--line);
     background:#fff;
   }
+  .tile-content video{
+    width:100%;
+    display:block;
+    border:1px solid var(--line);
+    background:#fff;
+  }
 
   .video-embed{
     position:relative;
@@ -385,41 +391,47 @@
           </div>
           <figcaption>FIG. 1 — Assembly of the fixture and live signal response</figcaption>
         </figure>
-        <div class="stack">
-          <figure>
-            <img src="images/thesis-concept.png" alt="Probe on the insert back face and the pulse path to the tool-chip interface" loading="lazy">
-            <figcaption>FIG. 2 — Measurement concept: probe on the back face, pulse to the rake face</figcaption>
-          </figure>
-          <figure>
-            <img src="images/thesis-focal-law.png" alt="Focal law delays, ray tracing and simulated steered wavefront" loading="lazy">
-            <figcaption>FIG. 3 — Focal law steering: element delays, ray tracing, simulated wavefront</figcaption>
-          </figure>
-        </div>
+        <figure>
+          <video src="images/pulse_animation.mp4" autoplay muted loop playsinline aria-label="Animated ultrasonic pulse path through the insert"></video>
+          <figcaption>FIG. 2 — Measurement concept: pulse from the back face, partial reflection at the tool–chip interface</figcaption>
+        </figure>
+      </div>
+
+      <div class="pair full">
+        <figure>
+          <video src="images/tfm_animation.mp4" autoplay muted loop playsinline aria-label="Animated Total Focusing Method acquisition"></video>
+          <figcaption>FIG. 3 — Total Focusing Method: each element fires alone, all elements record</figcaption>
+        </figure>
+        <figure>
+          <video src="images/pa_animation.mp4" autoplay muted loop playsinline aria-label="Animated phased array focal law firing"></video>
+          <figcaption>FIG. 4 — Phased array: focal law delays steer the beam to the interface</figcaption>
+        </figure>
       </div>
 
       <div class="pair full">
         <figure>
           <img src="images/thesis-fea-model.png" alt="2D ABAQUS model of the insert cross-section with chip and mesh" loading="lazy">
-          <figcaption>FIG. 4 — 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
+          <figcaption>FIG. 5 — 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
         </figure>
         <figure>
           <img src="images/thesis-fixture.png" alt="CAD of the fixture with masks, spring-loaded probe tray and insert" loading="lazy">
-          <figcaption>FIG. 5 — Test fixture: interchangeable masks set the contact length</figcaption>
+          <figcaption>FIG. 6 — Test fixture: interchangeable masks set the contact length</figcaption>
         </figure>
       </div>
 
       <div class="pair full">
         <figure>
           <img src="images/thesis-gui.png" alt="US-Explorer interface with element configuration and live B-scan" loading="lazy">
-          <figcaption>FIG. 6 — US-Explorer: per-element delays and live B-scan</figcaption>
+          <figcaption>FIG. 7 — US-Explorer: per-element delays and live B-scan</figcaption>
         </figure>
         <figure>
           <img src="images/thesis-metal-fixture.png" alt="CAD design of the machined aluminium fixture" loading="lazy">
-          <figcaption>FIG. 7 — Aluminium fixture designed for loaded tests</figcaption>
+          <figcaption>FIG. 8 — Aluminium fixture designed for loaded tests</figcaption>
         </figure>
       </div>
     </div></div></div>
   </article>
+
 
     <!-- ── 02 · ML TOOL WEAR ───────────────────────── -->
   <article class="tile" id="ml-tool-wear">
