@@ -362,19 +362,22 @@
   <!-- ══ PROJECTS ═══════════════════════════════════ -->
   <div class="section-label"><span>Projects</span></div>
 
-  <!-- ── 01 · THESIS ─────────────────────────────── -->
+
+    <!-- ── 01 · THESIS ─────────────────────────────── -->
   <article class="tile" id="thesis">
     <button class="tile-head" aria-expanded="false">
-      <img class="tile-thumb" src="images/thesis-thumb.jpg" alt="Instrumented cutting tool fixture">
+      <img class="tile-thumb" src="images/thesis-thumb.jpg" alt="Phased array probe and carbide insert in the test fixture">
       <div class="tile-title">
-        <span class="tag">Master's Thesis · ENISE × EKOSCAN × CETIM</span>
-        <h2>Smart Instrumented Cutting Tool</h2>
-        <p>Ultrasonic monitoring of lubrication efficiency — fixture design, FEA, custom DAQ software.</p>
+        <span class="tag">Master's Thesis · Centrale Lyon ENISE × EkoScan × CETIM</span>
+        <h2>Ultrasonic Monitoring of the Tool–Chip Interface</h2>
+        <p>Non-invasive phased array sensing on a standard insert: FEA, fixture design, custom DAQ software.</p>
       </div>
       <span class="tile-toggle">+</span>
     </button>
     <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
-     <p>My master's thesis develops a non-invasive way to monitor what happens at the tool–chip interface during metal cutting, using phased array ultrasonics. I designed the instrumented fixture in SolidWorks and iterated it from 3D-printed prototypes to a metal build, simulated the acoustic behaviour in ABAQUS, and wrote US-Explorer — a complete Python data acquisition and analysis interface for the phased array controller. <a href="https://github.com/Huzaifa-Malik-Engg/US-Explorer" target="_blank" rel="noopener">View the code on GitHub</a>.</p>
+      <p>My master's thesis develops a non-invasive way to measure the contact length between chip and tool during metal cutting. A phased array probe sits on the back face of a standard, unmodified carbide insert and steers ultrasonic pulses toward the rake face. Where the chip touches the tool, part of the energy passes into the chip instead of reflecting back, so the returning signal carries information about the contact.</p>
+      <p>I modelled the wave propagation in ABAQUS/Explicit and compared two strategies, the Total Focusing Method and focal law beam steering, before building any hardware. I then designed a spring-loaded 3D-printed fixture with interchangeable masks that set the contact length, and a machined aluminium version for loaded tests. I also wrote US-Explorer, a Python application that programs per-element delays on the phased array controller and handles acquisition and post-processing. <a href="https://github.com/Huzaifa-Malik-Engg/US-Explorer" target="_blank" rel="noopener">View the code on GitHub</a>.</p>
+
       <div class="pair full">
         <figure>
           <div class="video-embed portrait" style="margin:0 auto;">
@@ -382,19 +385,37 @@
           </div>
           <figcaption>FIG. 1 — Assembly of the fixture and live signal response</figcaption>
         </figure>
-        <figure>
-          <img src="images/thesis-print-initial.jpg" alt="Initial 3D-printed prototype of the fixture" loading="lazy">
-          <figcaption>FIG. 2 — Initial 3D-printed prototype</figcaption>
-        </figure>
+        <div class="stack">
+          <figure>
+            <img src="images/thesis-concept.png" alt="Probe on the insert back face and the pulse path to the tool-chip interface" loading="lazy">
+            <figcaption>FIG. 2 — Measurement concept: probe on the back face, pulse to the rake face</figcaption>
+          </figure>
+          <figure>
+            <img src="images/thesis-focal-law.png" alt="Focal law delays, ray tracing and simulated steered wavefront" loading="lazy">
+            <figcaption>FIG. 3 — Focal law steering: element delays, ray tracing, simulated wavefront</figcaption>
+          </figure>
+        </div>
       </div>
+
       <div class="pair full">
         <figure>
-          <img src="images/thesis-gui.jpg" alt="US-Explorer data acquisition interface" loading="lazy">
-          <figcaption>FIG. 3 — US-Explorer acquisition interface</figcaption>
+          <img src="images/thesis-fea-model.png" alt="2D ABAQUS model of the insert cross-section with chip and mesh" loading="lazy">
+          <figcaption>FIG. 4 — 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
         </figure>
         <figure>
-          <img src="images/thesis-metal-render.jpg" alt="CAD render of the final metal fixture" loading="lazy">
-          <figcaption>FIG. 4 — CAD render of the metal fixture</figcaption>
+          <img src="images/thesis-fixture.png" alt="CAD of the fixture with masks, spring-loaded probe tray and insert" loading="lazy">
+          <figcaption>FIG. 5 — Test fixture: interchangeable masks set the contact length</figcaption>
+        </figure>
+      </div>
+
+      <div class="pair full">
+        <figure>
+          <img src="images/thesis-gui.png" alt="US-Explorer interface with element configuration and live B-scan" loading="lazy">
+          <figcaption>FIG. 6 — US-Explorer: per-element delays and live B-scan</figcaption>
+        </figure>
+        <figure>
+          <img src="images/thesis-metal-fixture.png" alt="CAD design of the machined aluminium fixture" loading="lazy">
+          <figcaption>FIG. 7 — Aluminium fixture designed for loaded tests</figcaption>
         </figure>
       </div>
     </div></div></div>
