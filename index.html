@@ -473,7 +473,8 @@
     </button>
     <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
       <p>A self-study simulation of micro polishing with a rotating compliant tool, built on the published approach and values of <a href="https://doi.org/10.1016/j.cirp.2020.04.094" target="_blank" rel="noopener">Ben Achour et al. (CIRP Annals, 2020)</a>. I modelled the contact of a 400 µm polyurethane tip with Hertz theory, turned the pressure into a removal footprint with Preston's law and the kinematics of the tilted tool, and summed it along a raster path. I then simulated tool wear, compared constant feed, the paper's linear feed moderation and a model-based feed law, and closed the loop with a simulated force signal that estimates the tool offset during the process.</p>
-      <p>The model reproduces the trends, but not all magnitudes. It predicts less than half of the paper's uncompensated drift (22 nm vs about 50 nm), and the removal constant from the paper's square tests overpredicts the wear test by a factor of about 40. Force feedback removed the dependence on an assumed wear rate, but a mismatch test showed that it cannot correct a wrong removal law: that needs calibration against measured removal. The model also showed that feed-only compensation cannot finish the paper's 60 mm path if the tool wears faster than about 100 nm/min. This is a simulation only, not experimental work. <a href="https://github.com/Huzaifa-Malik-Engg/micro-polishing-simulation" target="_blank" rel="noopener">Code, figures and full write-up on GitHub</a>.</p>
+      <p>The main result concerns feedback. When the true wear rate differs from the assumed one, open-loop compensation leaves a 12.7 nm drift, while a simple closed loop that estimates the tool offset from a simulated force signal keeps it at 0.3 nm. The model also shows that feed-only compensation cannot finish the paper's 60 mm path if the tool wears faster than about 100 nm/min. A further test showed that feedback corrects a wrong wear rate, but not a wrong removal law, which needs calibration against measured removal.</p>
+      <p>The model reproduces the trends of the paper, but not all magnitudes. It predicts less than half of the uncompensated drift, and in this model a single Preston constant does not fit both the square tests and the wear test (factor of about 40). This is a simulation only, not experimental work. <a href="https://github.com/Huzaifa-Malik-Engg/micro-polishing-simulation" target="_blank" rel="noopener">Code, figures and full write-up on GitHub</a>.</p>
       <div class="pair full">
         <figure>
           <img src="images/polish-footprint.png" alt="Sliding speed and removal rate maps of the contact at 0 and 30 degree tilt" loading="lazy">
@@ -485,8 +486,8 @@
         </figure>
       </div>
       <figure class="full">
-        <img src="images/polish-mismatch.png" alt="Cross sections for four feed strategies when the true removal law differs from the model" loading="lazy">
-        <figcaption>FIG. 3: Mismatch test: controllers based on Hertz, against a removal law fitted to the paper's data</figcaption>
+        <img src="images/polish-closed-loop.png" alt="Simulated cross sections for open-loop and closed-loop compensation when the true wear rate is 30% lower than assumed" loading="lazy">
+        <figcaption>FIG. 3: Wear rate 30% lower than assumed: open-loop compensation drifts, force feedback follows the actual wear</figcaption>
       </figure>
     </div></div></div>
   </article>
