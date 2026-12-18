@@ -458,8 +458,40 @@
       </div>
     </div></div></div>
   </article>
+
+
+    <!-- ── 02 · MICRO POLISHING ────────────────────── -->
+  <article class="tile" id="micro-polishing">
+    <button class="tile-head" aria-expanded="false">
+      <img class="tile-thumb" src="images/polish-thumb.png" alt="Simulated removal footprint of a tilted polishing tool">
+      <div class="tile-title">
+        <span class="tag">Self-study project · Python, NumPy</span>
+        <h2>Simulation of Deterministic Micro Polishing</h2>
+        <p>Hertz contact, Preston removal, tool wear compensation and force feedback, built on a published study.</p>
+      </div>
+      <span class="tile-toggle">+</span>
+    </button>
+    <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
+      <p>A self-study simulation of micro polishing with a rotating compliant tool, built on the published approach and values of <a href="https://doi.org/10.1016/j.cirp.2020.04.094" target="_blank" rel="noopener">Ben Achour et al. (CIRP Annals, 2020)</a>. I modelled the contact of a 400 µm polyurethane tip with Hertz theory, turned the pressure into a removal footprint with Preston's law and the kinematics of the tilted tool, and summed it along a raster path. I then simulated tool wear, compared constant feed, the paper's linear feed moderation and a model-based feed law, and closed the loop with a simulated force signal that estimates the tool offset during the process.</p>
+      <p>The model reproduces the trends, but not all magnitudes. It predicts less than half of the paper's uncompensated drift (22 nm vs about 50 nm), and the removal constant from the paper's square tests overpredicts the wear test by a factor of about 40. Force feedback removed the dependence on an assumed wear rate, but a mismatch test showed that it cannot correct a wrong removal law: that needs calibration against measured removal. The model also showed that feed-only compensation cannot finish the paper's 60 mm path if the tool wears faster than about 100 nm/min. This is a simulation only, not experimental work. <a href="https://github.com/Huzaifa-Malik-Engg/micro-polishing-simulation" target="_blank" rel="noopener">Code, figures and full write-up on GitHub</a>.</p>
+      <div class="pair full">
+        <figure>
+          <img src="images/polish-footprint.png" alt="Sliding speed and removal rate maps of the contact at 0 and 30 degree tilt" loading="lazy">
+          <figcaption>FIG. 1: Removal footprint at 0° and 30° tilt; without tilt, the centre is a dead spot</figcaption>
+        </figure>
+        <figure>
+          <img src="images/polish-wear.png" alt="Simulated cross sections of the wear test for three feed strategies" loading="lazy">
+          <figcaption>FIG. 2: Simulated wear test: constant feed, linear and model-based feed moderation</figcaption>
+        </figure>
+      </div>
+      <figure class="full">
+        <img src="images/polish-mismatch.png" alt="Cross sections for four feed strategies when the true removal law differs from the model" loading="lazy">
+        <figcaption>FIG. 3: Mismatch test: controllers based on Hertz, against a removal law fitted to the paper's data</figcaption>
+      </figure>
+    </div></div></div>
+  </article>
  
-    <!-- ── 02 · ML TOOL WEAR ───────────────────────── -->
+    <!-- ── 03 · ML TOOL WEAR ───────────────────────── -->
   <article class="tile" id="ml-tool-wear">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/ml-thumb.png" alt="Average envelope spectra of the milling sensor signals">
@@ -490,7 +522,7 @@
     </div></div></div>
   </article>
 
-  <!-- ── 02 · TEXTILE ROBOT ──────────────────────── -->
+  <!-- ── 04 · TEXTILE ROBOT ──────────────────────── -->
   <article class="tile" id="textile-robot">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/robot-thumb.jpg" alt="UR5 robot sorting textiles">
@@ -530,7 +562,7 @@
     </div></div></div>
   </article>
 
-  <!-- ── 03 · DIGITAL TWIN ───────────────────────── -->
+  <!-- ── 05 · DIGITAL TWIN ───────────────────────── -->
   <article class="tile" id="digital-twin">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/twin-thumb.jpg" alt="Digital twin of a wall panel factory">
@@ -553,7 +585,7 @@
 
 
 
-  <!-- ── 05 · COLD STORAGE ───────────────────────── -->
+  <!-- ── 06 · COLD STORAGE ───────────────────────── -->
   <article class="tile" id="cold-storage">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/cold-thumb.jpg" alt="Portable cold storage unit">
@@ -594,7 +626,7 @@
     </div></div></div>
   </article>
   
-  <!-- ── 04 · VIBRATION MODEL ────────────────────── -->
+  <!-- ── 07 · VIBRATION MODEL ────────────────────── -->
   <article class="tile" id="vibration-model">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/vib-thumb.jpg" alt="11-DOF vehicle-driver vibration model">
