@@ -491,8 +491,35 @@
       </figure>
     </div></div></div>
   </article>
+
+
+      <!-- ── 03 · LASER GROOVING ─────────────────────── -->
+  <article class="tile" id="laser-grooving">
+    <button class="tile-head" aria-expanded="false">
+      <img class="tile-thumb" src="images/laser-thumb.png" alt="Simulated groove profiles after 1, 2, 5 and 10 laser passes">
+      <div class="tile-title">
+        <span class="tag">Self-study project · Python, NumPy</span>
+        <h2>Femtosecond Laser Grooving: Ablation Model and Sensor Fusion</h2>
+        <p>Pulse-based ablation model, simulated AE and photodiode signals, and a Kalman filter for groove depth.</p>
+      </div>
+      <span class="tile-toggle">+</span>
+    </button>
+    <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
+      <p>A self-study simulation of groove machining with a femtosecond laser, built on the published ablation model of <a href="https://doi.org/10.3390/mi14030593" target="_blank" rel="noopener">Vanwersch et al. (Micromachines, 2023)</a> and the monitoring system of <a href="https://doi.org/10.1007/s00170-024-14580-x" target="_blank" rel="noopener">Yildirim et al. (Int. J. Adv. Manuf. Technol., 2024)</a>. I modelled the groove cross-section pulse by pulse, with incubation, defocus and surface slope. I then simulated acoustic emission (AE), photodiode and confocal signals, and combined them with a Kalman filter to estimate the depth during the process.</p>
+      <p>The question was whether fast, indirect signals can replace most of the slow depth scans. In simulation, 2 confocal scans combined with AE and a photodiode gave the same mean depth error (1.5 µm) as 10 scans without them. The filter used a deliberately wrong ablation model and was tested on 16 grooves with material parameters it did not know.</p>
+      <p>For hatch pitches of 10 to 20 µm, the uncorrected model matches the published simulation within the accuracy of reading its figures. Reproducing the paper's corrected model required a ridge width of 15 µm, which I inferred and which is not given in the paper. The model has no melting, so it cannot show the wall collapse seen at 2 µm pitch. The fusion result depends on the assumption that AE follows the removed volume. This is a simulation only, not experimental work. <a href="https://github.com/Huzaifa-Malik-Engg/ttm-model-laser" target="_blank" rel="noopener">Code, figures and full write-up on GitHub</a>.</p>
+      <figure class="full">
+        <img src="images/laser-profiles.png" alt="Simulated groove cross-sections for five hatch pitches and three versions of the ablation model" loading="lazy">
+        <figcaption>FIG. 1: Simulated grooves after 1, 2, 5 and 10 passes, for five hatch pitches and three model versions</figcaption>
+      </figure>
+      <figure class="full">
+        <img src="images/laser-fusion.png" alt="AE delay detection, depth error of one groove, and mean depth error against the number of confocal scans" loading="lazy">
+        <figcaption>FIG. 2: AE delay detection, depth error for one groove, and mean error against the number of confocal scans</figcaption>
+      </figure>
+    </div></div></div>
+  </article>
  
-    <!-- ── 03 · ML TOOL WEAR ───────────────────────── -->
+    <!-- ── 04 · ML TOOL WEAR ───────────────────────── -->
   <article class="tile" id="ml-tool-wear">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/ml-thumb.png" alt="Average envelope spectra of the milling sensor signals">
@@ -523,7 +550,7 @@
     </div></div></div>
   </article>
 
-  <!-- ── 04 · TEXTILE ROBOT ──────────────────────── -->
+  <!-- ── 05 · TEXTILE ROBOT ──────────────────────── -->
   <article class="tile" id="textile-robot">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/robot-thumb.jpg" alt="UR5 robot sorting textiles">
@@ -563,7 +590,7 @@
     </div></div></div>
   </article>
 
-  <!-- ── 05 · DIGITAL TWIN ───────────────────────── -->
+  <!-- ── 06 · DIGITAL TWIN ───────────────────────── -->
   <article class="tile" id="digital-twin">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/twin-thumb.jpg" alt="Digital twin of a wall panel factory">
@@ -586,7 +613,7 @@
 
 
 
-  <!-- ── 06 · COLD STORAGE ───────────────────────── -->
+  <!-- ── 07 · COLD STORAGE ───────────────────────── -->
   <article class="tile" id="cold-storage">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/cold-thumb.jpg" alt="Portable cold storage unit">
@@ -627,7 +654,7 @@
     </div></div></div>
   </article>
   
-  <!-- ── 07 · VIBRATION MODEL ────────────────────── -->
+  <!-- ── 08 · VIBRATION MODEL ────────────────────── -->
   <article class="tile" id="vibration-model">
     <button class="tile-head" aria-expanded="false">
       <img class="tile-thumb" src="images/vib-thumb.jpg" alt="11-DOF vehicle-driver vibration model">
