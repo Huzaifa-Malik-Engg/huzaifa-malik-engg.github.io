@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malik Huzaifa — Mechanical Engineer</title>
-<meta name="description" content="Portfolio of Malik Huzaifa — mechanical engineer specialising in instrumented systems, precision design, and experimental validation.">
+<title>Malik Huzaifa | Mechanical Engineer</title>
+<meta name="description" content="Portfolio of Malik Huzaifa, mechanical engineer specialising in instrumented systems, precision design, and experimental validation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -130,7 +130,105 @@
     background:var(--ink);
     opacity:0.4;
   }
-
+  /* ── education row ─────────────────────────────── */
+  .degrees{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px 16px;
+  }
+  .meta-span{
+    grid-column:2 / 5;
+    grid-row:1;
+    position:relative;
+    height:24px;
+    border-left:1px solid var(--ink-soft);
+    border-right:1px solid var(--ink-soft);
+  }
+  .meta-span::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:50%;
+    height:1px;
+    background:var(--ink-soft);
+  }
+  .meta-span span{
+    position:relative;
+    display:block;
+    width:max-content;
+    margin:0 auto;
+    padding:0 10px;
+    background:var(--paper);
+    font-family:var(--mono);
+    font-size:11px;
+    line-height:24px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--signal);
+  }
+  .degree{
+    grid-row:2;
+    position:relative;
+    aspect-ratio:1/1;
+    border:1px solid var(--ink);
+    background:var(--card);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+  }
+  .degree::before{
+    content:"";
+    position:absolute;
+    top:-1px;left:-1px;
+    width:12px;height:12px;
+    border:solid var(--dim-red);
+    border-width:2px 0 0 2px;
+  }
+  .meta-tag{display:none;}
+  .degree-logo{
+    background:#fff;
+    border:1px solid var(--line);
+    height:44%;
+    padding:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .degree-logo img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    display:block;
+  }
+  .degree h3{
+    font-size:15px;
+    font-weight:700;
+    line-height:1.3;
+    margin-top:14px;
+  }
+  .degree .grade{
+    margin-top:auto;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    color:var(--signal);
+  }
+  @media (max-width:760px){
+    .degrees{grid-template-columns:repeat(2, 1fr);gap:12px;}
+    .meta-span{display:none;}
+    .degree{grid-row:auto;padding:12px;}
+    .meta-tag{
+      display:block;
+      font-family:var(--mono);
+      font-size:9px;
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+      color:var(--signal);
+      margin-bottom:6px;
+    }
+    .degree-logo{height:38%;padding:6px;}
+    .degree h3{font-size:13px;margin-top:10px;}
+    .degree .grade{font-size:11px;}
+  }
   /* ── project tiles ──────────────────────────────── */
   .tile{
     position:relative;
@@ -390,8 +488,39 @@
         </div>
       </div>
     </div>
+    </div>  
   </header>
+  
+  <!-- ══ EDUCATION ══════════════════════════════════ -->
+  <div class="section-label"><span>Education</span></div>
+  <div class="degrees">
+    <div class="meta-span"><span>Erasmus Mundus Joint Master · META4.0 · 2024–2026</span></div>
 
+    <div class="degree">
+      <div class="degree-logo"><img src="images/logo-nust.png" alt="National University of Sciences and Technology (NUST), Pakistan"></div>
+      <h3>BE Mechanical Engineering</h3>
+      <div class="grade">CGPA: 3.78/4.00</div>
+    </div>
+    <div class="degree">
+      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="degree-logo"><img src="images/logo-polito.png" alt="Politecnico di Torino, Italy"></div>
+      <h3>Laurea Magistrale in Materials Engineering for Industry 4.0</h3>
+      <div class="grade">Final Grade: 107/110</div>
+    </div>
+    <div class="degree">
+      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="degree-logo"><img src="images/logo-centrale-lyon.png" alt="École Centrale de Lyon, France"></div>
+      <h3>Master in Mechanical Engineering</h3>
+      <div class="grade">Thesis: 19.5/20</div>
+    </div>
+    <div class="degree">
+      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="degree-logo"><img src="images/logo-ntnu.png" alt="NTNU, Norway. Master in Manufacturing 4.0 by Intelligent and Sustainable Technologies"></div>
+      <h3>Master in Manufacturing 4.0</h3>
+      <div class="grade">Thesis: A</div>
+    </div>
+  </div>
+  
   <!-- ══ PROJECTS ═══════════════════════════════════ -->
   <div class="section-label"><span>Projects</span></div>
 
@@ -416,44 +545,44 @@
           <div class="video-embed portrait">
             <iframe src="https://www.youtube.com/embed/ykyyxlxTJsw" title="Fixture assembly and live signal demonstration" allowfullscreen loading="lazy"></iframe>
           </div>
-          <figcaption>FIG. 1 — Assembly of the fixture and live signal response</figcaption>
+          <figcaption>FIG. 1: Assembly of the fixture and live signal response</figcaption>
         </figure>
         <figure class="fill">
           <video src="images/pulse_animation.mp4" autoplay muted loop playsinline aria-label="Animated ultrasonic pulse path through the insert"></video>
-          <figcaption>FIG. 2 — Measurement concept: pulse from the back face, partial reflection at the tool–chip interface</figcaption>
+          <figcaption>FIG. 2: Measurement concept: pulse from the back face, partial reflection at the tool–chip interface</figcaption>
         </figure>
       </div>
 
       <div class="pair even full">
         <figure>
           <video src="images/tfm_animation.mp4" autoplay muted loop playsinline aria-label="Animated Total Focusing Method acquisition"></video>
-          <figcaption>FIG. 3 — Total Focusing Method: each element fires alone, all elements record</figcaption>
+          <figcaption>FIG. 3: Total Focusing Method: each element fires alone, all elements record</figcaption>
         </figure>
         <figure>
           <video src="images/pa_animation.mp4" autoplay muted loop playsinline aria-label="Animated phased array focal law firing"></video>
-          <figcaption>FIG. 4 — Phased array: focal law delays steer the beam to the interface</figcaption>
+          <figcaption>FIG. 4: Phased array: focal law delays steer the beam to the interface</figcaption>
         </figure>
       </div>
 
       <div class="pair even full">
         <figure>
           <img src="images/thesis-fea-model.png" alt="2D ABAQUS model of the insert cross-section with chip and mesh" loading="lazy">
-          <figcaption>FIG. 5 — 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
+          <figcaption>FIG. 5: 2D ABAQUS/Explicit model of the insert cross-section</figcaption>
         </figure>
         <figure>
           <img src="images/thesis-fixture.png" alt="CAD of the fixture with masks, spring-loaded probe tray and insert" loading="lazy">
-          <figcaption>FIG. 6 — Test fixture: interchangeable masks set the contact length</figcaption>
+          <figcaption>FIG. 6: Test fixture: interchangeable masks set the contact length</figcaption>
         </figure>
       </div>
 
       <div class="pair even full">
         <figure>
           <img src="images/thesis-gui.png" alt="US-Explorer interface with element configuration and live B-scan" loading="lazy">
-          <figcaption>FIG. 7 — US-Explorer: per-element delays and live B-scan</figcaption>
+          <figcaption>FIG. 7: US-Explorer: per-element delays and live B-scan</figcaption>
         </figure>
         <figure>
           <img src="images/thesis-metal-fixture.png" alt="CAD design of the machined aluminium fixture" loading="lazy">
-          <figcaption>FIG. 8 — Aluminium fixture designed for loaded tests</figcaption>
+          <figcaption>FIG. 8: Aluminium fixture designed for loaded tests</figcaption>
         </figure>
       </div>
     </div></div></div>
@@ -562,7 +691,7 @@
       <div class="tile-title">
         <span class="tag">TU Chemnitz · Germany</span>
         <h2>AI-Based Textile Recycling Robot</h2>
-        <p>UR5 arm + computer vision + 3D point clouds — a full pick-and-sort pipeline in one week.</p>
+        <p>UR5 arm, computer vision and 3D point clouds: a full pick-and-sort pipeline in one week.</p>
       </div>
       <span class="tile-toggle">+</span>
     </button>
@@ -572,24 +701,24 @@
         <div class="video-embed">
           <iframe src="https://www.youtube.com/embed/iNgtzLutfDQ" title="Textile sorting robot demonstration" allowfullscreen loading="lazy"></iframe>
         </div>
-        <figcaption>FIG. 1 — The system recognising, picking, and sorting items autonomously</figcaption>
+        <figcaption>FIG. 1: The system recognising, picking, and sorting items autonomously</figcaption>
       </figure>
       <figure class="full">
         <img src="images/robot-group.jpg" alt="The project team in the lab with the robot setup" loading="lazy">
-        <figcaption>FIG. 2 — The team, with the robot cell behind us</figcaption>
+        <figcaption>FIG. 2: The team, with the robot cell behind us</figcaption>
       </figure>
       <div class="cols cols-3 full">
         <figure>
           <img src="images/robot-recognition.jpg" alt="AI object recognition of shapes in a tray" loading="lazy">
-          <figcaption>FIG. 3 — Object recognition</figcaption>
+          <figcaption>FIG. 3: Object recognition</figcaption>
         </figure>
         <figure>
           <img src="images/robot-pointcloud.jpg" alt="Point cloud with highest layer highlighted" loading="lazy">
-          <figcaption>FIG. 4 — Highest point-cloud layer</figcaption>
+          <figcaption>FIG. 4: Highest point-cloud layer</figcaption>
         </figure>
         <figure>
           <img src="images/robot-pose.jpg" alt="End effector pose on target object" loading="lazy">
-          <figcaption>FIG. 5 — Computed end-effector pose</figcaption>
+          <figcaption>FIG. 5: Computed end-effector pose</figcaption>
         </figure>
       </div>
     </div></div></div>
@@ -607,11 +736,11 @@
       <span class="tile-toggle">+</span>
     </button>
     <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
-      <p>Working with VYRK AS, a Norwegian wall panel manufacturer, I modelled their complete production line in AnyLogic using one month of real production data. The model identified bottlenecks, quantified OEE losses, and simulated the effect of adding new equipment to the line — giving factory management concrete numbers to weigh the upgrade against the baseline.</p>
+      <p>Working with VYRK AS, a Norwegian wall panel manufacturer, I modelled their complete production line in AnyLogic using one month of real production data. The model identified bottlenecks, quantified OEE losses, and simulated the effect of adding new equipment to the line. This gave factory management concrete numbers to weigh the upgrade against the baseline.</p>
       <p style="font-family:var(--mono);font-size:12px;letter-spacing:0.06em;">Note: detailed process data and simulation outputs are not shown, in accordance with an NDA with the industrial partner.</p>
       <figure class="full">
         <img src="images/twin-product.jpg" alt="Finished wall panel product" loading="lazy">
-        <figcaption>FIG. 1 — Finished product</figcaption>
+        <figcaption>FIG. 1: Finished product</figcaption>
       </figure>
     </div></div></div>
   </article>
@@ -625,7 +754,7 @@
       <div class="tile-title">
         <span class="tag">Bachelor's Thesis · NUST × CFLI × PODA</span>
         <h2>Portable Cold Storage System</h2>
-        <p>A refrigerated room for rural produce transport — funded by CFLI, deployed with an NGO, 3rd place university-wide.</p>
+        <p>A refrigerated room for rural produce transport. Funded by CFLI, deployed with an NGO, 3rd place university-wide.</p>
       </div>
       <span class="tile-toggle">+</span>
     </button>
@@ -638,23 +767,23 @@
         <div class="stack">
           <figure>
             <img src="images/cold-unit.jpg" alt="The portable cold storage unit" loading="lazy">
-            <figcaption>FIG. 1 — The cold storage unit</figcaption>
+            <figcaption>FIG. 1: The cold storage unit</figcaption>
           </figure>
           <figure>
             <img src="images/cold-check.jpg" alt="The team receiving the award for 3rd place university-wide" loading="lazy">
-            <figcaption>FIG. 2 — 3rd place, university-wide final year projects</figcaption>
+            <figcaption>FIG. 2: 3rd place, university-wide final year projects</figcaption>
           </figure>
         </div>
         <figure>
           <img src="images/cold-infographic.jpg" alt="Design specifications infographic" loading="lazy">
-          <figcaption>FIG. 3 — Design specifications</figcaption>
+          <figcaption>FIG. 3: Design specifications</figcaption>
         </figure>
       </div>
       <figure class="full">
         <div class="video-embed">
           <iframe src="https://www.youtube.com/embed/kFm4Kv9w2Po" title="Walkthrough of the portable cold storage system" allowfullscreen loading="lazy"></iframe>
         </div>
-        <figcaption>FIG. 4 — Project walkthrough: the problem, the mechanism, and who it serves</figcaption>
+        <figcaption>FIG. 4: Project walkthrough: the problem, the mechanism, and who it serves</figcaption>
       </figure>
     </div></div></div>
   </article>
@@ -671,25 +800,25 @@
       <span class="tile-toggle">+</span>
     </button>
     <div class="tile-body"><div class="tile-body-inner"><div class="tile-content">
-      <p>I built an 11-degree-of-freedom model coupling a vehicle's suspension and body with a 7-segment human driver submodel, using anatomical spring-damper parameters. Sweeping speeds from 0 to 120 km/h across three road hump profiles, the model identifies the critical speed at which each profile produces peak head acceleration — evaluated against ISO 2631 vibration comfort thresholds.</p>
+      <p>I built an 11-degree-of-freedom model coupling a vehicle's suspension and body with a 7-segment human driver submodel, using anatomical spring-damper parameters. Sweeping speeds from 0 to 120 km/h across three road hump profiles, the model identifies the critical speed at which each profile produces peak head acceleration. The results are evaluated against ISO 2631 vibration comfort thresholds.</p>
       <div class="pair full">
         <figure>
           <img src="images/vib-car.jpg" alt="11-DOF vehicle-driver system diagram" loading="lazy">
-          <figcaption>FIG. 1 — The coupled vehicle–driver system</figcaption>
+          <figcaption>FIG. 1: The coupled vehicle–driver system</figcaption>
         </figure>
         <figure>
           <img src="images/vib-humps.jpg" alt="Three road hump profiles" loading="lazy">
-          <figcaption>FIG. 2 — The three hump profiles</figcaption>
+          <figcaption>FIG. 2: The three hump profiles</figcaption>
         </figure>
       </div>
       <div class="pair full">
         <figure>
           <img src="images/vib-results.jpg" alt="Head acceleration versus car speed for three hump profiles" loading="lazy">
-          <figcaption>FIG. 3 — Head acceleration vs. speed for each profile</figcaption>
+          <figcaption>FIG. 3: Head acceleration vs. speed for each profile</figcaption>
         </figure>
         <figure>
           <img src="images/vib-simulink.jpg" alt="Simulink implementation of the defining equations" loading="lazy">
-          <figcaption>FIG. 4 — Defining equations in Simulink</figcaption>
+          <figcaption>FIG. 4: Defining equations in Simulink</figcaption>
         </figure>
       </div>
     </div></div></div>
