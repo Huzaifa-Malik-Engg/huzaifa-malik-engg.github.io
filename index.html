@@ -130,10 +130,10 @@
     background:var(--ink);
     opacity:0.4;
   }
-  /* ── education row ─────────────────────────────── */
+   /* ── education row ─────────────────────────────── */
   .degrees{
     display:grid;
-    grid-template-columns:repeat(4, 1fr);
+    grid-template-columns:repeat(4, minmax(0, 1fr));
     gap:8px 16px;
   }
   .meta-span{
@@ -169,6 +169,7 @@
     grid-row:2;
     position:relative;
     aspect-ratio:1/1;
+    min-width:0;
     border:1px solid var(--ink);
     background:var(--card);
     padding:16px;
@@ -205,29 +206,38 @@
     line-height:1.3;
     margin-top:14px;
   }
+  .degree .years{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
   .degree .grade{
     margin-top:auto;
+    padding-top:8px;
     font-family:var(--mono);
     font-size:12px;
     letter-spacing:0.06em;
     color:var(--signal);
   }
   @media (max-width:760px){
-    .degrees{grid-template-columns:repeat(2, 1fr);gap:12px;}
+    .degrees{grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;}
     .meta-span{display:none;}
     .degree{grid-row:auto;padding:12px;}
     .meta-tag{
       display:block;
       font-family:var(--mono);
       font-size:9px;
-      letter-spacing:0.1em;
+      letter-spacing:0.04em;
       text-transform:uppercase;
       color:var(--signal);
       margin-bottom:6px;
     }
     .degree-logo{height:38%;padding:6px;}
     .degree h3{font-size:13px;margin-top:10px;}
-    .degree .grade{font-size:11px;}
+    .degree .years{font-size:10px;margin-top:2px;}
+    .degree .grade{font-size:11px;padding-top:6px;}
   }
   /* ── project tiles ──────────────────────────────── */
   .tile{
@@ -494,29 +504,33 @@
   <!-- ══ EDUCATION ══════════════════════════════════ -->
   <div class="section-label"><span>Education</span></div>
   <div class="degrees">
-    <div class="meta-span"><span>Erasmus Mundus Joint Master · META4.0 · 2024–2026</span></div>
+    <div class="meta-span"><span>Erasmus Mundus META4.0 Joint Master</span></div>
 
     <div class="degree">
       <div class="degree-logo"><img src="images/logo-nust.png" alt="National University of Sciences and Technology (NUST), Pakistan"></div>
       <h3>BE Mechanical Engineering</h3>
+      <div class="years">2020–2024</div>
       <div class="grade">CGPA: 3.78/4.00</div>
     </div>
     <div class="degree">
-      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="meta-tag">Erasmus Mundus META4.0</div>
       <div class="degree-logo"><img src="images/logo-polito.png" alt="Politecnico di Torino, Italy"></div>
       <h3>Laurea Magistrale in Materials Engineering for Industry 4.0</h3>
+      <div class="years">2024–2026</div>
       <div class="grade">Final Grade: 107/110</div>
     </div>
     <div class="degree">
-      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="meta-tag">Erasmus Mundus META4.0</div>
       <div class="degree-logo"><img src="images/logo-centrale-lyon.png" alt="École Centrale de Lyon, France"></div>
       <h3>Master in Mechanical Engineering</h3>
+      <div class="years">2024–2026</div>
       <div class="grade">Thesis: 19.5/20</div>
     </div>
     <div class="degree">
-      <div class="meta-tag">Erasmus Mundus META4.0 Joint Master</div>
+      <div class="meta-tag">Erasmus Mundus META4.0</div>
       <div class="degree-logo"><img src="images/logo-ntnu.png" alt="NTNU, Norway. Master in Manufacturing 4.0 by Intelligent and Sustainable Technologies"></div>
       <h3>Master in Manufacturing 4.0</h3>
+      <div class="years">2024–2026</div>
       <div class="grade">Thesis: A</div>
     </div>
   </div>
