@@ -185,6 +185,7 @@
     border-width:2px 0 0 2px;
   }
   .meta-tag{display:none;}
+  .meta-tag.spacer{visibility:hidden;}
   .degree-logo{
     background:#fff;
     border:1px solid var(--line);
@@ -224,7 +225,8 @@
   @media (max-width:760px){
     .degrees{grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;}
     .meta-span{display:none;}
-    .degree{grid-row:auto;padding:12px;}
+    .degree{grid-row:auto;padding:12px;aspect-ratio:auto;}
+    header{padding:40px 0 16px;}
     .meta-tag{
       display:block;
       font-family:var(--mono);
@@ -507,6 +509,7 @@
     <div class="meta-span"><span>Erasmus Mundus META4.0 Joint Master</span></div>
 
     <div class="degree">
+      <div class="meta-tag spacer" aria-hidden="true">&nbsp;</div>
       <div class="degree-logo"><img src="images/logo-nust.png" alt="National University of Sciences and Technology (NUST), Pakistan"></div>
       <h3>BE Mechanical Engineering</h3>
       <div class="years">2020–2024</div>
